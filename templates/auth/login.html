@@ -1,0 +1,178 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ingreso | Catálogo Maestro</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/modern.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="login-body modern-login-body">
+
+    <div class="modern-login-wrapper">
+
+        <div class="login-illustration">
+
+            <div class="luma-big">🦜</div>
+
+            <h1>Bienvenido al Catálogo Maestro</h1>
+
+            <p>
+                Accede a libros, contenidos digitales, eventos culturales
+                y servicios de la Red de Bibliotecas Públicas de Cali.
+            </p>
+
+            <div class="login-benefits">
+
+                <span>📚 Mis préstamos</span>
+
+                <span>⭐ Recomendaciones</span>
+
+                <span>🎭 Eventos culturales</span>
+
+                <span>🏛 Bibliotecas cercanas</span>
+
+            </div>
+
+        </div>
+
+        <div class="login-card modern-login-card">
+
+            <div class="login-brand">
+
+                <div class="brand-icon">🦜</div>
+
+                <div>
+                    <strong>Luma</strong>
+                    <span>Guacamaya bibliotecaria</span>
+                </div>
+
+            </div>
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="login-help">
+                Ingresa con tu usuario para consultar tus servicios bibliotecarios.
+            </p>
+
+            <form method="POST" action="/login">
+
+                <div class="login-role-selector">
+
+                    <button type="button"
+                            class="role-option active"
+                            onclick="selectRole('ciudadano', this)">
+
+                        <i class="fa-solid fa-user"></i>
+                        Ciudadano
+
+                    </button>
+
+                    <button type="button"
+                            class="role-option"
+                            onclick="selectRole('bibliotecario', this)">
+
+                        <i class="fa-solid fa-id-card"></i>
+                        Bibliotecario
+
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       id="selectedRole"
+                       name="role"
+                       value="ciudadano">
+
+                <label>Usuario o correo electrónico</label>
+
+                <input type="text"
+                       class="login-input"
+                       name="usuario"
+                       placeholder="Ej. usuario@correo.com">
+
+                <label>Contraseña</label>
+
+                <input type="password"
+                       class="login-input"
+                       name="password"
+                       placeholder="Ingresa tu contraseña">
+
+                <div class="login-row">
+
+                    <label class="remember">
+
+                        <input type="checkbox">
+
+                        Recordarme
+
+                    </label>
+
+                    <a href="#" class="forgot-link">
+
+                        ¿Olvidaste tu contraseña?
+
+                    </a>
+
+                </div>
+
+                <button type="submit"
+                        class="login-button modern-login-btn">
+
+                    Ingresar
+
+                </button>
+
+            </form>
+
+            <div class="login-divider">
+
+                <span>o</span>
+
+            </div>
+
+            <a href="/registro"
+               class="register-button">
+
+                Crear cuenta ciudadana
+
+            </a>
+
+            <p class="login-footer-note">
+
+                También puedes ingresar como funcionario o bibliotecario autorizado.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function selectRole(role, element) {
+
+            document.getElementById("selectedRole").value = role;
+
+            document.querySelectorAll(".role-option").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            element.classList.add("active");
+        }
+
+    </script>
+
+</body>
+
+</html>
+```

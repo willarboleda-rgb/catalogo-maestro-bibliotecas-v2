@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bibliotecas | Catálogo Maestro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body class="public-body">
+
+    <header class="public-navbar">
+        <div class="navbar-brand">
+            <div class="brand-mark">CM</div>
+            <div>
+                <strong>Bibliotecas</strong>
+                <span>Red de Bibliotecas Públicas de Cali</span>
+            </div>
+        </div>
+
+        <nav class="navbar-links">
+            <a href="/">Inicio</a>
+            <a href="/bibliotecas">Bibliotecas</a>
+            <a href="/login" class="login-link">Ingresar</a>
+        </nav>
+    </header>
+
+    <main class="libraries-page">
+
+        <section class="libraries-hero">
+            <div>
+                <span>Mapa ciudadano</span>
+                <h1>Encuentra bibliotecas por comuna</h1>
+                <p>
+                    Consulta la ubicación, servicios, horarios y datos principales
+                    de las bibliotecas de la Red de Bibliotecas Públicas de Cali.
+                </p>
+            </div>
+        </section>
+
+        <section class="libraries-layout">
+
+            <aside class="libraries-filter">
+                <h3>Filtrar búsqueda</h3>
+
+                <label>Comuna</label>
+                <select>
+                    <option>Todas las comunas</option>
+                    <option>Comuna 2</option>
+                    <option>Comuna 3</option>
+                    <option>Comuna 13</option>
+                    <option>Rural / Corregimiento</option>
+                </select>
+
+                <label>Servicio</label>
+                <select>
+                    <option>Todos los servicios</option>
+                    <option>Préstamo externo</option>
+                    <option>Biblioteca digital</option>
+                    <option>Programación cultural</option>
+                    <option>Accesibilidad</option>
+                </select>
+
+                <button class="request-button filter-button">
+                    Aplicar filtros
+                </button>
+            </aside>
+
+            <section class="libraries-map-card">
+                <div class="chart-header">
+                    <h3>Mapa interactivo</h3>
+                    <span>Cali</span>
+                </div>
+
+                <div id="librariesMap"></div>
+            </section>
+
+        </section>
+
+        <section class="library-cards-grid">
+
+            <article class="library-public-card">
+                <div class="library-public-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <h3>Centro Cultural de Cali</h3>
+                <p><strong>Comuna:</strong> 3</p>
+                <p><strong>Dirección:</strong> Carrera 5 No. 6 - 05</p>
+                <p><strong>Servicios:</strong> préstamo, consulta, programación cultural y biblioteca digital.</p>
+                <span class="status-pill">Abierta</span>
+            </article>
+
+            <article class="library-public-card">
+                <div class="library-public-icon">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+
+                <h3>Biblioteca Pública Municipal</h3>
+                <p><strong>Comuna:</strong> 2</p>
+                <p><strong>Dirección:</strong> Norte de Cali</p>
+                <p><strong>Servicios:</strong> consulta, formación de usuarios y actividades culturales.</p>
+                <span class="status-pill">Abierta</span>
+            </article>
+
+            <article class="library-public-card">
+                <div class="library-public-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>Biblioteca Comunitaria Oriente</h3>
+                <p><strong>Comuna:</strong> 13</p>
+                <p><strong>Dirección:</strong> Oriente de Cali</p>
+                <p><strong>Servicios:</strong> lectura comunitaria, talleres y programación infantil.</p>
+                <span class="status-pill warning">Alta demanda</span>
+            </article>
+
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        const librariesMap = L.map('librariesMap').setView([3.4516, -76.5320], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(librariesMap);
+
+        const bibliotecas = [
+            {
+                nombre: 'Centro Cultural de Cali',
+                comuna: 'Comuna 3',
+                direccion: 'Carrera 5 No. 6 - 05',
+                coords: [3.4516, -76.5320]
+            },
+            {
+                nombre: 'Biblioteca Pública Municipal',
+                comuna: 'Comuna 2',
+                direccion: 'Norte de Cali',
+                coords: [3.4745, -76.5280]
+            },
+            {
+                nombre: 'Biblioteca Comunitaria Oriente',
+                comuna: 'Comuna 13',
+                direccion: 'Oriente de Cali',
+                coords: [3.4272, -76.4850]
+            }
+        ];
+
+        bibliotecas.forEach(biblioteca => {
+            L.marker(biblioteca.coords)
+                .addTo(librariesMap)
+                .bindPopup(`
+                    <strong>${biblioteca.nombre}</strong><br>
+                    ${biblioteca.comuna}<br>
+                    ${biblioteca.direccion}
+                `);
+        });
+    </script>
+
+</body>
+
+</html>

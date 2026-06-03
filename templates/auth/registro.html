@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registro ciudadano | Catálogo Maestro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="login-body modern-login-body">
+
+    <div class="register-wrapper">
+
+        <section class="register-header">
+            <div class="luma-big">🦜</div>
+
+            <div>
+                <span>Registro ciudadano</span>
+                <h1>Crea tu cuenta en el Catálogo Maestro</h1>
+                <p>
+                    Accede a préstamos, recomendaciones, eventos culturales,
+                    biblioteca favorita y servicios personalizados.
+                </p>
+            </div>
+        </section>
+
+        <form class="register-form" action="/login" method="GET">
+
+            <div class="form-section">
+                <h2>Datos personales</h2>
+
+                <div class="form-grid">
+                    <div>
+                        <label>Tipo de documento</label>
+                        <select>
+                            <option>Cédula de ciudadanía</option>
+                            <option>Tarjeta de identidad</option>
+                            <option>Cédula de extranjería</option>
+                            <option>Registro civil</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Número de documento</label>
+                        <input type="text" placeholder="Ej. 1.111.111.111">
+                    </div>
+
+                    <div>
+                        <label>Nombres</label>
+                        <input type="text" placeholder="Nombres">
+                    </div>
+
+                    <div>
+                        <label>Apellidos</label>
+                        <input type="text" placeholder="Apellidos">
+                    </div>
+
+                    <div>
+                        <label>Fecha de nacimiento</label>
+                        <input type="date">
+                    </div>
+
+                    <div>
+                        <label>Género</label>
+                        <select>
+                            <option>Prefiero no decirlo</option>
+                            <option>Femenino</option>
+                            <option>Masculino</option>
+                            <option>LGBTIQ+</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Contacto y ubicación</h2>
+
+                <div class="form-grid">
+                    <div>
+                        <label>Correo electrónico</label>
+                        <input type="email" placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <div>
+                        <label>Celular</label>
+                        <input type="text" placeholder="Ej. 300 000 0000">
+                    </div>
+
+                    <div>
+                        <label>Comuna</label>
+                        <select>
+                            <option>Selecciona tu comuna</option>
+                            <option>Comuna 1</option>
+                            <option>Comuna 2</option>
+                            <option>Comuna 3</option>
+                            <option>Comuna 13</option>
+                            <option>Comuna 15</option>
+                            <option>Rural / Corregimiento</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Biblioteca favorita</label>
+                        <select>
+                            <option>Centro Cultural de Cali</option>
+                            <option>Biblioteca Comunitaria Oriente</option>
+                            <option>Biblioteca Pública Municipal</option>
+                            <option>Biblioteca Rural</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Accesibilidad</h2>
+
+                <div class="accessibility-checks">
+                    <label><input type="checkbox"> Persona con dislexia</label>
+                    <label><input type="checkbox"> Discapacidad visual</label>
+                    <label><input type="checkbox"> Discapacidad auditiva</label>
+                    <label><input type="checkbox"> Movilidad reducida</label>
+                    <label><input type="checkbox"> Ninguna</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Datos de acceso</h2>
+
+                <div class="form-grid">
+                    <div>
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="Crea una contraseña">
+                    </div>
+
+                    <div>
+                        <label>Confirmar contraseña</label>
+                        <input type="password" placeholder="Confirma tu contraseña">
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-actions">
+                <a href="/login" class="secondary-button">Volver al login</a>
+
+                <button type="submit" class="request-button">
+                    Crear cuenta
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
