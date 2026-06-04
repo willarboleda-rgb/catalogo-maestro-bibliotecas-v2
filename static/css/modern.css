@@ -1745,3 +1745,51 @@ a:hover { opacity: .82; }
         grid-template-columns: 1fr;
     }
 }
+/* =========================
+   SELECTOR DE ROL LOGIN
+========================= */
+
+.login-role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0 24px;
+}
+
+.role-option {
+    border: 2px solid #d1d5db;
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 14px;
+    padding: 13px 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.role-option i {
+    font-size: 17px;
+}
+
+.role-option:hover {
+    border-color: #0b7a43;
+    background: #ecfdf5;
+    color: #0b7a43;
+}
+
+.role-option.active {
+    background: #0b7a43;
+    color: #ffffff;
+    border-color: #0b7a43;
+    box-shadow: 0 12px 28px rgba(11, 122, 67, 0.28);
+    transform: translateY(-1px);
+}
+
+.role-option.active i {
+    color: #ffffff;
+}
